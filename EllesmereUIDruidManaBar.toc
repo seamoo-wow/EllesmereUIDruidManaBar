@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: |cff0cd29fEllesmereUI|r Druid Mana Bar
 ## Notes: A mana bar for druids while shapeshifted that can be moved and resized in EllesmereUI's Unlock Mode.
-## Author: Ozwald
+## Author: Seamoo
 ## Version: 1.2.0
 ## OptionalDeps: EllesmereUI
 ## SavedVariables: EllesmereUIDruidManaBarDB
