@@ -24,7 +24,7 @@
 --      /edmb fsr      toggle the five second rule spark
 --      /edmb options  open the options page
 --
---  Position and size are saved account-wide in EllesmereUIDruidManaBarDB.
+--  Position and size are saved account-wide in EllesmereDruidManaBarDB.
 -------------------------------------------------------------------------------
 
 local addonName, ns = ...
@@ -64,8 +64,8 @@ end
 --  Saved position
 -------------------------------------------------------------------------------
 
-EllesmereUIDruidManaBarDB = EllesmereUIDruidManaBarDB or {}
-local db = EllesmereUIDruidManaBarDB
+EllesmereDruidManaBarDB = EllesmereDruidManaBarDB or {}
+local db = EllesmereDruidManaBarDB
 
 local function InitDB()
     if type(db.point) ~= "string" then db.point = "BOTTOM" end
@@ -471,6 +471,14 @@ end
 -------------------------------------------------------------------------------
 
 evf:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
+    if event == "PLAYER_LOGIN" then
+        -- Per-character saved data is loaded after this file runs, so take the real table now.
+        EllesmereDruidManaBarDB = EllesmereDruidManaBarDB or {}
+        db = EllesmereDruidManaBarDB
+        InitDB()
+        ApplySize()
+        ApplyPosition()
+    end
     if event == "PLAYER_LOGIN" and HAS_UNLOCK then
         RegisterUnlock()
     end

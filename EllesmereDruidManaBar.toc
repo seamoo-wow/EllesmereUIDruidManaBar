@@ -4,7 +4,7 @@
 ## Author: Seamoo
 ## Version: 1.2.0
 ## OptionalDeps: EllesmereUI
-## SavedVariables: EllesmereUIDruidManaBarDB
+## SavedVariablesPerCharacter: EllesmereDruidManaBarDB
 ## IconTexture: Interface\AddOns\EllesmereUI\media\eg-logo.tga
 
 EllesmereDruidManaBar.lua
