@@ -5,6 +5,6 @@
 ## Version: 1.2.0
 ## OptionalDeps: EllesmereUI
 ## SavedVariablesPerCharacter: EllesmereDruidManaBarDB
-## IconTexture: Interface\AddOns\EllesmereUI\media\eg-logo.tga
+## IconTexture: Interface\AddOns\EllesmereDruidManaBar\icon.tga
 
 EllesmereDruidManaBar.lua
