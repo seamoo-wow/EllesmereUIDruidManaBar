@@ -28,6 +28,8 @@
 -------------------------------------------------------------------------------
 
 local addonName, ns = ...
+-- Unlock Mode key: fixed, so a position saved before the folder rename still applies.
+local UNLOCK_KEY = "EllesmereUIDruidManaBar"
 
 -- EllesmereUI's Unlock Mode is the placement UI when it is installed; the
 -- standalone path keeps Shift-drag. Same arrangement as EllesmereUI Poisons.
@@ -391,7 +393,7 @@ end
 -- the options or a command change the size.
 local function NotifyResize()
     if HAS_UNLOCK and EUI.NotifyElementResized then
-        EUI.NotifyElementResized(addonName)
+        EUI.NotifyElementResized(UNLOCK_KEY)
     end
 end
 
@@ -431,7 +433,7 @@ end
 local function RegisterUnlock()
     EUI:RegisterUnlockElements({
         EUI.MakeUnlockElement({
-            key = addonName, label = "Druid Mana Bar", group = "Druid Mana Bar", order = 902,
+            key = UNLOCK_KEY, label = "Druid Mana Bar", group = "Druid Mana Bar", order = 902,
             getFrame = function() return host end,
             getSize = function() return db.width, db.height end,
             setWidth = function(_, w)
@@ -458,8 +460,8 @@ local function RegisterUnlock()
                 ApplyPosition()
             end,
         }),
-    }, addonName)
-    EUI:RegisterUnlockModeListener(addonName, function()
+    }, UNLOCK_KEY)
+    EUI:RegisterUnlockModeListener(UNLOCK_KEY, function()
         Refresh()
     end)
 end
