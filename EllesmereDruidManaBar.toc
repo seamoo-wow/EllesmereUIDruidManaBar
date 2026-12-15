@@ -2,7 +2,7 @@
 ## Title: |cff0cd29fEllesmereUI|r Druid Mana Bar
 ## Notes: A mana bar for druids while shapeshifted that can be moved and resized in EllesmereUI's Unlock Mode.
 ## Author: Seamoo
-## Version: 1.0.3
+## Version: 1.0.4
 ## OptionalDeps: EllesmereUI
 ## SavedVariablesPerCharacter: EllesmereDruidManaBarDB
 ## IconTexture: Interface\AddOns\EllesmereDruidManaBar\icon.tga

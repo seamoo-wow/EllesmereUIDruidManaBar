@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4
+- New option: Match player frame visibility. The bar follows EllesmereUI's player unit frame, so it shows and hides with it (in combat, on mouseover, and with an enemy target).
+
 ## 1.0.3
 - New in-game addon icon: the green moon.
 
