@@ -303,7 +303,9 @@ end
 local function PlayerFrameVisible()
     local pf = _G.EllesmereUIUnitFrames_Player
     if not pf then return true end
-    return pf:IsShown() and (pf:GetAlpha() or 1) > 0.05
+    -- EllesmereUI fades the frame through its visibility wrapper, not the frame itself.
+    local wrap = pf._visWrap or pf
+    return pf:IsShown() and (wrap:GetAlpha() or 1) > 0.05
 end
 
 local function ShouldShow()
