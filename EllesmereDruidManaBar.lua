@@ -309,7 +309,7 @@ end
 local function ShouldShow()
     if HAS_UNLOCK and EUI:IsUnlockModeActive() then return true end
     if not FormWantsBar() then return false end
-    if db.matchPlayerFrame and not PlayerFrameVisible() then return false end
+    if db.matchPlayerFrame then return PlayerFrameVisible() end
     if db.showInCombat then return true end
     return not InCombatLockdown()
 end
