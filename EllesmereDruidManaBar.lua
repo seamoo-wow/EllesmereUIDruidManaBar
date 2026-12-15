@@ -76,6 +76,7 @@ local function InitDB()
     if type(db.width) ~= "number" then db.width = DEFAULT_WIDTH end
     if type(db.height) ~= "number" then db.height = DEFAULT_HEIGHT end
     if type(db.showFSR) ~= "boolean" then db.showFSR = true end
+    if type(db.matchPlayerFrame) ~= "boolean" then db.matchPlayerFrame = false end
 end
 InitDB()
 
@@ -297,9 +298,18 @@ end
 
 -- Visible only when EUI's own strip is not: out of combat, unless the user
 -- asked for this bar to cover combat too. Unlock Mode always shows it.
+-- EllesmereUI's player unit frame, when it is the one in use. Shown means it is
+-- visible; alpha is EllesmereUI's own fade, which hides it without hiding the frame.
+local function PlayerFrameVisible()
+    local pf = _G.EllesmereUIUnitFrames_Player
+    if not pf then return true end
+    return pf:IsShown() and (pf:GetAlpha() or 1) > 0.05
+end
+
 local function ShouldShow()
     if HAS_UNLOCK and EUI:IsUnlockModeActive() then return true end
     if not FormWantsBar() then return false end
+    if db.matchPlayerFrame and not PlayerFrameVisible() then return false end
     if db.showInCombat then return true end
     return not InCombatLockdown()
 end
@@ -424,6 +434,22 @@ local function Refresh()
     if want then Paint(true) end
 end
 
+-- Follows the player frame's visibility by checking it regularly, since its
+-- visibility changes without any event this addon listens for.
+local matchCheck
+local matchTicker
+local function SetMatchPlayerFrame(on)
+    db.matchPlayerFrame = on and true or false
+    if db.matchPlayerFrame and not matchTicker then
+        matchTicker = C_Timer.NewTicker(0.25, Refresh)
+    elseif not db.matchPlayerFrame and matchTicker then
+        matchTicker:Cancel()
+        matchTicker = nil
+    end
+    if matchCheck then matchCheck:SetChecked(db.matchPlayerFrame) end
+    Refresh()
+end
+
 -------------------------------------------------------------------------------
 --  EllesmereUI Unlock Mode
 -------------------------------------------------------------------------------
@@ -478,6 +504,7 @@ evf:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
         InitDB()
         ApplySize()
         ApplyPosition()
+        if db.matchPlayerFrame then SetMatchPlayerFrame(true) end
     end
     if event == "PLAYER_LOGIN" and HAS_UNLOCK then
         RegisterUnlock()
@@ -606,6 +633,15 @@ local function BuildOptions()
         SetShowInCombat(self:GetChecked())
     end)
 
+    matchCheck = CreateFrame("CheckButton", nil, panel, "InterfaceOptionsCheckButtonTemplate")
+    matchCheck:SetPoint("TOPLEFT", combatCheck, "BOTTOMLEFT", 0, -6)
+    matchCheck.Text:SetText("Match player frame visibility")
+    matchCheck.tooltipText = "Show the bar only while EllesmereUI shows its player unit frame, so it follows the same fade and hide rules."
+    matchCheck:SetChecked(db.matchPlayerFrame)
+    matchCheck:SetScript("OnClick", function(self)
+        SetMatchPlayerFrame(self:GetChecked())
+    end)
+
     -- EllesmereUI-style size row: label on the left, green slider and an
     -- editable value box on the right. Pixel steps, live apply.
     local function NewSlider(name, label, minV, maxV, value, apply)
@@ -702,7 +738,7 @@ local function BuildOptions()
         NotifyResize()
     end)
     widthSlider = width
-    widthRow:SetPoint("TOPLEFT", combatCheck, "BOTTOMLEFT", 0, -18)
+    widthRow:SetPoint("TOPLEFT", matchCheck, "BOTTOMLEFT", 0, -18)
 
     local heightRow, height = NewSlider("EDMBHeightSlider", "Height", 2, 40, db.height, function(n)
         db.height = n
@@ -725,6 +761,7 @@ local function BuildOptions()
     panel:SetScript("OnShow", function()
         if fsrCheck then fsrCheck:SetChecked(db.showFSR) end
         if combatCheck then combatCheck:SetChecked(db.showInCombat) end
+        if matchCheck then matchCheck:SetChecked(db.matchPlayerFrame) end
         ApplySize()
     end)
 
